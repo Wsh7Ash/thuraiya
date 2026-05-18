@@ -1,0 +1,14 @@
+sources:
+  sentinel2: {collections: ["sentinel-2-l2a"], cloud_max: 20, resolution: 10}
+  landsat89: {collections: ["landsat-8-c2-l2", "landsat-9-c2-l2"], cloud_max: 20, resolution: 30}
+  modis: {products: ["MCD43A4"], resolution: 500}
+
+storage:
+  cog_compress: DEFLATE
+  cog_block_size: 512
+  stac_catalog_url: http://localhost:9090
+
+processing:
+  max_workers: 4
+  chunk_size: 256
+  cache_size_gb: 10
